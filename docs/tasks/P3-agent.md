@@ -3,7 +3,7 @@
 An OpenAI agent that **chooses** which swaps to try by calling deterministic tools, then explains the tradeoffs. Be honest: the code does the math, the agent decides what to try and explains. Stay inside your owned files (AGENTS.md).
 
 ## Tasks
-1. **`lib/ai/agent.ts`** — `optimizeWithAgent(mix: Mix): Promise<OptimizeResult>` using the Responses API with function tools (model `MODEL()`):
+1. **`lib/ai/agent.ts`** — `optimizeWithAgent(mix: Mix): Promise<OptimizeResult>` using the chat.completions API (see AGENTS.md rule 9) with function tools (model `MODEL()`):
    - `calc_gwp({ mix })` → `calc(mix)` from `lib/carbon/calc.ts`
    - `try_swaps({ swaps: SwapId[] })` → `calc(applySwaps(originalMix, swaps))` (enum of the 4 SwapIds)
    - `list_swaps()` → `SWAPS` labels + tradeoffs
