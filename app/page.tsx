@@ -9,9 +9,11 @@ import Gauge from "@/components/Gauge";
 import BeforeAfter from "@/components/BeforeAfter";
 import SourcesTable from "@/components/SourcesTable";
 import Memo from "@/components/Memo";
+import ScenarioComparison from "@/components/ScenarioComparison";
 import { ASSUMPTIONS_NOTE } from "@/lib/carbon/factors";
 import { DEMO_OVERDESIGNED, DEMO_TYPICAL } from "@/lib/demo/fixtures";
 import { calc, optimizeDeterministic } from "@/lib/carbon/calc";
+import { DEFAULT_SCENARIO_CONSTRAINTS } from "@/lib/carbon/scenarios";
 
 async function post<T>(route: string, mix: Mix): Promise<T> {
   const controller = new AbortController();
@@ -46,7 +48,9 @@ export default function Home() {
   const [error, setError] = useState("");
   const [offline, setOffline] = useState(false);
   const [showAfter, setShowAfter] = useState(false);
+  const [scenarioConstraints, setScenarioConstraints] = useState(DEFAULT_SCENARIO_CONSTRAINTS);
   const request = useRef(0);
+  const carbonPanel = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("demo") !== "1") return;
@@ -249,7 +253,7 @@ export default function Home() {
               </p>
             </div>
           </section>
-          <section className="panel carbon-panel" aria-busy={!!busy}>
+          <section ref={carbonPanel} className="panel carbon-panel" aria-busy={!!busy}>
             <div className="section-heading">
               <div>
                 <div className="eyebrow">02 / Carbon check</div>
@@ -308,6 +312,24 @@ export default function Home() {
             </div>
           </section>
         </div>
+        {before && (
+          <ScenarioComparison
+            before={before}
+            busy={!!busy}
+            constraints={scenarioConstraints}
+            onChange={(next) => {
+              setScenarioConstraints(next);
+              setResult(null);
+              setShowAfter(false);
+            }}
+            onReview={(scenario) => {
+              setError("");
+              setShowAfter(false);
+              setResult(scenario);
+              carbonPanel.current?.scrollIntoView({ block: "start" });
+            }}
+          />
+        )}
         {before && (
           <section className="panel breakdown">
             <div className="section-heading">

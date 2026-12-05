@@ -43,7 +43,7 @@ export function calc(mix: Mix): CalcResult {
   return { mix, gwp, compliance: checkCompliance(mix, gwp) };
 }
 
-const cementitious = (m: Mix) => m.cement_lb + m.slag_lb + m.flyash_lb + m.silica_fume_lb;
+export const binderLb = (m: Mix) => m.cement_lb + m.slag_lb + m.flyash_lb + m.silica_fume_lb;
 
 export const SWAPS: Record<SwapId, { label: string; tradeoff: string }> = {
   type_il: {
@@ -66,30 +66,27 @@ export const SWAPS: Record<SwapId, { label: string; tradeoff: string }> = {
 
 export function applySwap(mix: Mix, swap: SwapId): Mix {
   const m = { ...mix, admixtures: [...mix.admixtures] };
-  const total = cementitious(m);
+  const total = binderLb(m);
   switch (swap) {
     case "type_il":
       m.cement_type = "IL";
       break;
     case "flyash_30": {
-      const target = 0.3 * total;
-      m.cement_lb = Math.max(0, m.cement_lb - Math.max(0, target - m.flyash_lb));
-      m.flyash_lb = Math.max(m.flyash_lb, target);
+      const replacement = Math.min(m.cement_lb, Math.max(0, Math.round(0.3 * total) - m.flyash_lb));
+      m.cement_lb -= replacement;
+      m.flyash_lb += replacement;
       break;
     }
     case "slag_40": {
-      const target = 0.4 * total;
-      m.cement_lb = Math.max(0, m.cement_lb - Math.max(0, target - m.slag_lb));
-      m.slag_lb = Math.max(m.slag_lb, target);
+      const replacement = Math.min(m.cement_lb, Math.max(0, Math.round(0.4 * total) - m.slag_lb));
+      m.cement_lb -= replacement;
+      m.slag_lb += replacement;
       break;
     }
     case "trim_overdesign":
       m.cement_lb = Math.max(0, m.cement_lb - 77);
       break;
   }
-  m.cement_lb = Math.round(m.cement_lb);
-  m.slag_lb = Math.round(m.slag_lb);
-  m.flyash_lb = Math.round(m.flyash_lb);
   return m;
 }
 
