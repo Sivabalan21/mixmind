@@ -30,6 +30,23 @@ export const DEMO_TYPICAL: Mix = {
   admixtures: ["water reducer", "air entrainer"],
 };
 
+export const DEMO_CANOE: Mix = {
+  name: "Demo: lightweight canoe concrete",
+  strength_psi: 2500,
+  cement_type: "I/II",
+  cement_lb: 700,
+  slag_lb: 0,
+  flyash_lb: 100,
+  silica_fume_lb: 60,
+  water_lb: 330,
+  coarse_agg_lb: 0,
+  fine_agg_lb: 1100,
+  admixtures: ["microspheres", "superplasticizer", "latex"],
+  notes: "Lightweight canoe concrete — strength-class table may not apply",
+};
+
+export const DEMO_MIXES = [DEMO_OVERDESIGNED, DEMO_TYPICAL, DEMO_CANOE];
+
 export const DEMO_EXTRACT: ExtractResult = {
   mix: DEMO_OVERDESIGNED,
   confidence: "high",
