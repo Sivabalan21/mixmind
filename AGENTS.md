@@ -31,6 +31,7 @@ npm run build
 6. **Only edit files you own** (see the ownership table). If you need something from another owner's file, code against the existing stub/contract.
 7. Every emission factor shown in the UI is labelled as an assumption with its source (see `lib/carbon/factors.ts`).
 8. Gauge always shows TWO reference lines: legal limit (e.g. 360) and regional average (limit ÷ 1.5, e.g. 240).
+9. Use openai().chat.completions.create only — NOT the Responses API or Agents SDK. The app runs on Gemini via its OpenAI-compatible endpoint. Wherever a task file says 'Responses API', use chat.completions instead: structured output via response_format { type: 'json_schema', json_schema: { name, strict: true, schema } }; tools via tools: [{ type: 'function', function: {...} }] with tool_calls and role: 'tool' messages; images via { type: 'image_url', image_url: { url: 'data:image/jpeg;base64,...' } }.
 
 ## API contracts (frozen)
 | Route | Request | Response |
