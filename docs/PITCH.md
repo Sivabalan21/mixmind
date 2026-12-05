@@ -14,7 +14,7 @@ npm run build
 npm run start
 ```
 
-Open http://localhost:3000 for the normal workflow. Open http://localhost:3000/?demo=1 for the automatic offline presentation. The latter uses existing engine functions and fixtures locally: no OpenAI key, extraction, or optimizer endpoint is needed. The sources panel attempts `/api/sources`, then uses bundled assumptions when P1's route is unavailable. A 404 for that route is expected on the scaffold.
+Open http://localhost:3000 for the normal workflow. Open http://localhost:3000/?demo=1 for the automatic offline presentation. The latter uses existing engine functions and fixtures locally: no OpenAI key, extraction, or optimizer endpoint is needed. The sources panel attempts `/api/sources`, then uses bundled assumptions when P1's route is unavailable. P1’s sources endpoint is now integrated; bundled fallback remains available if it fails.
 
 For development use `npm run dev` instead of build/start. Do not run build and dev simultaneously against the same `.next` output.
 
@@ -24,10 +24,10 @@ For development use `npm run dev` instead of build/start. Do not run build and d
 2. Click **High-cement baseline**. Verify 367.9 kg CO2e/yd³, regional average 240, and legal benchmark 360. The result is above benchmark.
 3. Click **Make it greener**. With the current engine, verify 215.8 kg CO2e/yd³, 41.3% lower, and 152.1 tonnes per 1,000 yd³. The gauge changes to green, comparison rows show changed materials, and a cement-removal warning appears. These are engine outputs, not independent performance validation; expectations may change after P1 fixes its optimizer.
 4. Click **Fly ash blend**. Previous scenario and memo clear. Baseline is 242.5 kg CO2e/yd³: below 360 but above the 240 average, shown in amber. Optimize again and verify the new result refers to the new mix.
-5. Click **Load demo mix** in the integrated P2 component. This exercises extraction and `/api/calc`, then `/api/optimize`, using the scaffold's deterministic backend. The component will gain photo/text input when P2 merges.
+5. In the integrated P2 component, choose **Demo mixes**, select a mix, edit quantities, and click **Confirm mix →**. This exercises `/api/calc` and `/api/optimize`. Also test **Paste text** or **Camera/Upload** with the configured provider, checking extraction warnings and reviewing values before confirmation.
 6. Open `/?demo=1`. The baseline appears first, then the proposal and animated gauge. The offline banner and deterministic activity label must remain visible.
 7. Expand **Sources & assumptions**. Check the fixed 25 kg allowance and all emission-factor sources. The panel must work without P1's sources endpoint.
-8. Click **Explain to the contractor**. Check browser speech. Playback controls belong to P3; the scaffold currently only supports play.
+8. Click **Read explanation**, then **Stop explanation**. Check browser speech and the graceful unsupported-browser message. Playback controls belong to P3.
 9. Click **Print / Save PDF**. Preview should show only the memo, including figures, mix changes, date, and disclaimer. Cancel or save through the browser. No file uploads occur.
 10. Inspect at 1280×720 and a 390px phone viewport. Dashboard stacks on narrow screens; tables may scroll inside their containers. Check keyboard focus and tab navigation.
 11. Exercise an API failure with browser devtools request blocking for `/api/calc` or `/api/optimize`. An error must appear, controls recover, and the offline sample workflow still works. Requests time out after 30 seconds.
@@ -35,7 +35,7 @@ For development use `npm run dev` instead of build/start. Do not run build and d
 ### Integration boundaries / known upstream limitations
 
 - P2 and P3 components are used through their frozen props. P4 does not implement extraction, agent orchestration, or voice controls.
-- Current engine automatically removes cement without strength history and can increase binder mass in certain substitution edge cases. These require P1 changes; the dashboard flags review requirements rather than claiming validated performance.
+- The integrated engine automatically removes cement without strength history and can increase binder mass in certain substitution edge cases. These require P1 changes; the dashboard flags review requirements rather than claiming validated performance.
 - Estimates use generic factors and a fixed allowance. UI deliberately says “carbon screening” and “below benchmark,” not certified legal compliance.
 - The gauge retains the required legal-limit and regional-average reference marks. The displayed average is derived from the limit, not fresh regional data.
 - Unsupported strength and input validation remain P1/P2 responsibilities.

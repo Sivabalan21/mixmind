@@ -984,3 +984,40 @@ td:first-child {
     overflow: visible;
   }
 }
+
+/* Integrate P2's shared input without changing its component contract. */
+.integration-input [aria-label="Mix input method"] button {
+  background: #f8faf5;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  font-size: 11px;
+}
+.integration-input [aria-label="Mix input method"] button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.integration-input input,
+.integration-input textarea,
+.integration-input select {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 12px;
+  color: var(--foreground);
+  background: #fff;
+  border-color: var(--border);
+}
+.integration-input input[type="file"] { width: 100%; font-size: 11px; }
+.integration-input input[type="file"]::file-selector-button {
+  background: #edf2e6;
+  border: 1px solid var(--border);
+  padding: 8px;
+  border-radius: 6px;
+  margin-right: 8px;
+}
+.integration-input form table { table-layout: fixed; }
+.integration-input form th { width: 44%; letter-spacing: 0; text-transform: none; }
+.integration-input form td { padding-right: 0; }
+.integration-input [role="alert"] { color: #9a4937; }
+.dashboard-grid { align-items: start; }
